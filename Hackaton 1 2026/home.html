@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpHub AI | Community Support Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+</head>
+
+<body data-page="landing">
+    <div class="site-shell">
+        <header class="topbar">
+            <div class="container nav">
+                <a class='brand' href='./home.html'><span class="brand-badge">H</span><span>HelpHub AI</span></a>
+                <nav class="nav-links">
+                    <a data-nav='landing' href='home.html'>Home</a>
+                    <a href='explore.html'>Explore</a>
+                    <a href='leaderboard.html'>Leaderboard</a>
+                    <a href='ai-center.html'>AI Center</a>
+                </nav>
+                <div class="nav-actions">
+                    <a class='pill' href='notifications.html'>Live community signals</a>
+                    <a class='btn btn-primary' href='auth.html'>Join the platform</a>
+                </div>
+            </div>
+        </header>
+        <main>
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-copy fade-in">
+                        <p class="eyebrow">SMIT Grand Coding Night 2026</p>
+                        <h1>Find help faster. Become help that matters.</h1>
+                        <p>HelpHub AI is a community-powered support network for students, mentors, creators, and
+                            builders. Ask for help, offer help, track impact, and let AI surface smarter matches across
+                            the platform.</p>
+                        <div class="hero-actions">
+                            <a class='btn btn-primary' href='dashboard.html'>Open product demo</a>
+                            <a class='btn btn-secondary' href='create-request.html'>Post a request</a>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <p class="eyebrow">Members</p>
+                                <div class="stat-value" data-stat-members>450+</div>
+                                <p>Students, mentors, and helpers in the loop.</p>
+                            </div>
+                            <div class="stat-card">
+                                <p class="eyebrow">Requests</p>
+                                <div class="stat-value" data-stat-requests>580+</div>
+                                <p>Support posts shared across learning journeys.</p>
+                            </div>
+                            <div class="stat-card">
+                                <p class="eyebrow">Solved</p>
+                                <div class="stat-value" data-stat-solved>20+</div>
+                                <p>Problems resolved through fast community action.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-panel fade-in">
+                        <span class="orb"></span>
+                        <p class="eyebrow">Live product feel</p>
+                        <h2>More than a form. More like an ecosystem.</h2>
+                        <p>A polished multi-page experience inspired by product platforms, with AI summaries, trust
+                            scores, contribution signals, notifications, and leaderboard momentum built directly in
+                            HTML, CSS, JavaScript, and LocalStorage.</p>
+                        <div class="stack">
+                            <div class="feature-card" style="color: black;">
+                                <h3>AI request intelligence</h3>
+                                <p style="color: black;">Auto-categorization, urgency detection, tags, rewrite
+                                    suggestions, and trend snapshots.</p>
+                            </div>
+                            <div class="feature-card" style="color: black;">
+                                <h3>Community trust graph</h3>
+                                <p style="color: black;">Badges, helper rankings, trust score boosts, and visible
+                                    contribution history.</p>
+                            </div>
+                            <div class="feature-card" style="color: black;">
+                                <h3 data-top-score>0%</h3>
+                                <p style="color: black;">Top trust score currently active across the sample mentor
+                                    network.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">Core flow</p>
+                            <h2>From struggling alone to solving together</h2>
+                        </div>
+                        <a class='btn btn-secondary' href='onboarding.html'>Try onboarding AI</a>
+                    </div>
+                    <div class="card-grid">
+                        <article class="feature-card fade-in">
+                            <h3>Ask for help clearly</h3>
+                            <p>Create structured requests with category, urgency, AI suggestions, and tags that attract
+                                the right people.</p>
+                        </article>
+                        <article class="feature-card fade-in">
+                            <h3>Discover the right people</h3>
+                            <p>Use the explore feed, helper lists, notifications, and messaging to move quickly once a
+                                match happens.</p>
+                        </article>
+                        <article class="feature-card fade-in">
+                            <h3>Track real contribution</h3>
+                            <p>Trust scores, badges, solved requests, and rankings help the community recognize
+                                meaningful support.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-kicker">Featured requests</p>
+                            <h2>Community problems currently in motion</h2>
+                        </div>
+                        <a class='btn btn-secondary' href='explore.html'>View full feed</a>
+                    </div>
+                    <div class="card-grid" data-featured-requests></div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer">
+            <div class="container">HelpHub AI is built as a premium-feel, multi-page community support product using
+                HTML, CSS, JavaScript, and LocalStorage.</div>
+        </footer>
+    </div>
+</body>
+
+</html>

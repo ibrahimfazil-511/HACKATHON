@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelpHub AI | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: rgba(255, 250, 243, 0.92);
+      --surface-strong: #fffaf3;
+      --text: #1a1f1d;
+      --muted: #5f685f;
+      --line: rgba(34, 54, 47, 0.1);
+      --primary: #0f766e;
+      --primary-strong: #115e59;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --success: #15803d;
+      --shadow: 0 24px 60px rgba(17, 33, 29, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --container: 1180px;
+      --heading-font: "Space Grotesk", "Segoe UI", sans-serif;
+      --body-font: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body-font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(16, 185, 129, 0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 28%),
+        linear-gradient(180deg, #f7f0e6 0%, #f4efe6 52%, #efe7da 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(244, 239, 230, 0.78);
+      border-bottom: 1px solid rgba(29, 45, 42, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 78px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--heading-font);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+      color: white;
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: 0.2s ease;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(15, 118, 110, 0.1);
+      color: var(--primary-strong);
+    }
+
+    /* Hero */
+    .page-hero {
+      padding: 36px 0 18px;
+    }
+
+    .hero-panel {
+      border-radius: var(--radius-xl);
+      padding: 36px;
+      background: linear-gradient(140deg, #1d2d2a, #102926);
+      color: white;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero-panel h1 {
+      margin: 0 0 12px;
+      font-family: var(--heading-font);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-panel p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .stat-card .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      color: var(--primary-strong);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .stat-value {
+      font-family: var(--heading-font);
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Main grid */
+    .dashboard-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: 1.5fr 1fr;
+      padding: 24px 0 48px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.66);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: var(--primary-strong);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-family: var(--heading-font);
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(17, 33, 29, 0.1);
+      background: white;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(17, 33, 29, 0.08);
+    }
+
+    /* Request cards */
+    .request-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .request-card {
+      border-radius: 22px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(17, 33, 29, 0.06);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .tag-cat {
+      background: #eaf3ee;
+      color: #2f6b46;
+      border-color: #cfe4d8;
+    }
+
+    .tag-high {
+      background: #fde7e3;
+      color: #b3422a;
+      border-color: #f6cabe;
+    }
+
+    .tag-med {
+      background: #fff1d6;
+      color: #8a5a14;
+      border-color: #f3dcad;
+    }
+
+    .tag-low {
+      background: #e6f0fb;
+      color: #2f5d99;
+      border-color: #cadcef;
+    }
+
+    .tag-open {
+      background: #e6f0fb;
+      color: #2f5d99;
+      border-color: #cadcef;
+    }
+
+    .tag-solved {
+      background: #e0f1e6;
+      color: #2c7a4b;
+      border-color: #bfe0cb;
+    }
+
+    .tag-skill {
+      background: #eaf3ee;
+      color: #2f6b46;
+      border-color: #cfe4d8;
+    }
+
+    .request-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--heading-font);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .request-card .desc {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .req-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .author .name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .author .meta {
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-top: 2px;
+    }
+
+    /* Side panels */
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .insight-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    .insight-row:last-child {
+      border-bottom: 0;
+    }
+
+    .insight-row .label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .insight-row .value {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .notif-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(17, 33, 29, 0.06);
+      margin-bottom: 12px;
+    }
+
+    .notif-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .notif-item .text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .notif-item .text strong {
+      font-weight: 700;
+    }
+
+    .notif-item .meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    .notif-item .btn {
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .footer {
+      padding: 26px 0 42px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel,
+      .panel {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a href="./home.html" class="brand">
+        <span class="brand-badge">H</span>
+        HelpHub AI
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="active">Dashboard</a>
+        <a href="./explore.html">Explore</a>
+        <a href="./leaderboard.html">Leaderboard</a>
+        <a href="#">Notifications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="eyebrow">Dashboard</div>
+          <h1>Welcome back, Hassan Ali.</h1>
+          <p>Your command center for requests, AI insights, helper momentum, and live community activity.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="kicker">Trust Score</div>
+            <div class="stat-value">88%</div>
+            <p>Driven by solved requests and consistent support.</p>
+          </div>
+          <div class="stat-card">
+            <div class="kicker">Helping</div>
+            <div class="stat-value">2</div>
+            <p>Requests where you are currently listed as a helper.</p>
+          </div>
+          <div class="stat-card">
+            <div class="kicker">Open Requests</div>
+            <div class="stat-value">1</div>
+            <p>Community requests currently active across the feed.</p>
+          </div>
+          <div class="stat-card">
+            <div class="kicker">AI Pulse</div>
+            <div class="stat-value">1 trends</div>
+            <p>Trend count detected in the latest request activity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <section>
+      <div class="container">
+        <div class="dashboard-grid">
+
+          <!-- Left: Recent Requests -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="section-kicker">Recent Requests</div>
+                <h2>What the community needs right now</h2>
+              </div>
+              <a href="#" class="btn">Go to feed</a>
+            </div>
+
+            <div class="request-list">
+
+              <div class="request-card">
+                <div class="tag-row">
+                  <span class="tag tag-cat">Web Development</span>
+                  <span class="tag tag-high">High</span>
+                  <span class="tag tag-open">Open</span>
+                </div>
+                <h3>Need help making my portfolio responsive before demo day</h3>
+                <p class="desc">My HTML/CSS portfolio breaks on tablets and I need layout guidance before tomorrow
+                  evening.</p>
+                <div class="skills">
+                  <span class="tag tag-skill">HTML/CSS</span>
+                  <span class="tag tag-skill">Responsive</span>
+                  <span class="tag tag-skill">Portfolio</span>
+                </div>
+                <div class="req-foot">
+                  <div class="author">
+                    <div class="name">Sara Noor</div>
+                    <div class="meta">Karachi • 1 helper interested</div>
+                  </div>
+                  <button class="btn">Open details</button>
+                </div>
+              </div>
+
+              <div class="request-card">
+                <div class="tag-row">
+                  <span class="tag tag-cat">Design</span>
+                  <span class="tag tag-med">Medium</span>
+                  <span class="tag tag-solved">Solved</span>
+                </div>
+                <h3>Looking for Figma feedback on a volunteer event poster</h3>
+                <p class="desc">I have a draft poster for a campus community event and want sharper hierarchy, spacing,
+                  and CTA copy.</p>
+                <div class="skills">
+                  <span class="tag tag-skill">Figma</span>
+                  <span class="tag tag-skill">Poster</span>
+                  <span class="tag tag-skill">Design Review</span>
+                </div>
+                <div class="req-foot">
+                  <div class="author">
+                    <div class="name">Ayesha Khan</div>
+                    <div class="meta">Lahore • 1 helper interested</div>
+                  </div>
+                  <button class="btn">Open details</button>
+                </div>
+              </div>
+
+              <div class="request-card">
+                <div class="tag-row">
+                  <span class="tag tag-cat">Career</span>
+                  <span class="tag tag-low">Low</span>
+                  <span class="tag tag-solved">Solved</span>
+                </div>
+                <h3>Need mock interview support for internship applications</h3>
+                <p class="desc">Applying to frontend internships and need someone to practice behavioral and technical
+                  interview questions with me.</p>
+                <div class="skills">
+                  <span class="tag tag-skill">Interview Prep</span>
+                  <span class="tag tag-skill">Career</span>
+                  <span class="tag tag-skill">Frontend</span>
+                </div>
+                <div class="req-foot">
+                  <div class="author">
+                    <div class="name">Sara Noor</div>
+                    <div class="meta">Remote • 2 helpers interested</div>
+                  </div>
+                  <button class="btn">Open details</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: Insights + Notifications -->
+          <aside class="stack">
+            <div class="panel">
+              <div class="section-kicker">AI Insights</div>
+              <h2 style="margin-bottom: 18px;">Suggested actions for you</h2>
+              <div class="insight-row">
+                <span class="label">Most requested category</span>
+                <span class="value">Web Development</span>
+              </div>
+              <div class="insight-row">
+                <span class="label">Your strongest trust driver</span>
+                <span class="value">Code Rescuer</span>
+              </div>
+              <div class="insight-row">
+                <span class="label">AI says you can mentor in</span>
+                <span class="value">JavaScript, React,<br />Node.js, Git/GitHub</span>
+              </div>
+              <div class="insight-row">
+                <span class="label">Your active requests</span>
+                <span class="value">0</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="section-kicker">Notifications</div>
+              <h2 style="margin-bottom: 18px;">Latest updates</h2>
+
+              <div class="notif-item">
+                <div>
+                  <div class="text"><strong>"Looking for Figma feedback on a volunteer event poster"</strong> was marked
+                    as solved</div>
+                  <div class="meta">Status • Just now</div>
+                </div>
+                <button class="btn">Read</button>
+              </div>
+
+              <div class="notif-item">
+                <div>
+                  <div class="text">New helper matched to your responsive portfolio request</div>
+                  <div class="meta">Match • 12 min ago</div>
+                </div>
+                <button class="btn">Read</button>
+              </div>
+
+              <div class="notif-item">
+                <div>
+                  <div class="text">Your trust score increased after a solved request</div>
+                  <div class="meta">Reputation • 1 hr ago</div>
+                </div>
+                <button class="btn">Read</button>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2025 HelpHub AI — Built with community in mind.</div>
+  </footer>
+
+</body>
+
+</html>
